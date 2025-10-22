@@ -8,6 +8,9 @@ export default function BookCreate() {
   const [genres, setGenres] = useState([])
   const [authors, setAuthors] = useState([])
 
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  // state for data form
   const [formData, setFormData] = useState({
     title: '',
     price: 0,
@@ -20,6 +23,7 @@ export default function BookCreate() {
 
   const navigate = useNavigate();
 
+  // Fetch genres and authors when component mounts
   useEffect(() => {
     const fetchData = async () => {
       const [genresData, authorData] = await Promise.all([
@@ -34,7 +38,9 @@ export default function BookCreate() {
     fetchData()
   }, [])
 
-    const handleChange = (e) => {
+
+  // handle form input change
+  const handleChange = (e) => {
     const { name, value, files } = e.target;
 
     if (name === 'cover_photo') {
@@ -50,8 +56,11 @@ export default function BookCreate() {
     }
   }
 
+  // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+    setIsSubmitting(true)
 
     try {
       const payload = new FormData();
@@ -64,6 +73,7 @@ export default function BookCreate() {
     } catch (error) {
       console.log(error);
       alert('Error creating book')
+      setIsSubmitting(false)
     }
   }
 
@@ -216,6 +226,7 @@ export default function BookCreate() {
             <div className="flex items-center space-x-4">
               <button
                 type="submit"
+                disabled={isSubmitting}
                 className="text-white bg-indigo-700 hover:bg-indigo-800 focus:ring-4 focus:outline-none focus:ring-indigo-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-indigo-600 dark:hover:bg-indigo-700 dark:focus:ring-indigo-800"
               >
                 Create Book

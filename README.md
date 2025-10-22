@@ -1,3 +1,24 @@
+# ReactJS Lanutan | SIB NF Academy  
+
+Frontend dari **BookSales API** (Laravel) dan merupakan **lanjutan dari repository ReactJS Dasar**.  
+Project ini mengimplementasikan integrasi antara ReactJS dan API Laravel untuk manajemen data.  
+
+### 🔗 Repository Terkait
+- **📘 Booksales-API** → [BookSales API Repository](https://github.com/miftahadzdzaudanislam/booksales-api-laravel)  
+- **💻 ReactJS Sebelumnya** → [ReactJS Dasar Repository](https://github.com/miftahadzdzaudanislam/reactjs_SIB-NFA)  
+
+## 📂 Daftar Tugas  
+
+### 🧩 Tugas 1 — Read & Create Data (Genre & Author)
+- Membuat fitur **Read** dan **Create Data** untuk tabel **Genre** dan **Author** pada halaman **Admin**.    
+- Data ditampilkan dalam tabel dan dapat ditambahkan melalui form input.
+
+---
+
+> 📌 Dibuat untuk memenuhi rangkaian tugas ReactJS Lanjutan SIB NF Academy.
+
+---
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
