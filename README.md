@@ -13,6 +13,10 @@ Project ini mengimplementasikan integrasi antara ReactJS dan API Laravel untuk m
 - Membuat fitur **Read** dan **Create Data** untuk tabel **Genre** dan **Author** pada halaman **Admin**.    
 - Data ditampilkan dalam tabel dan dapat ditambahkan melalui form input.
 
+## 🧩 Tugas 2 — Update & Delete Data (Genre & Author)
+- Menambahkan fitur **Update** dan **Delete Data** pada halaman **Admin** untuk tabel **Genre** dan **Author**.  
+- Setiap data dapat **diedit langsung melalui form** dan **dihapus secara dinamis** menggunakan API dari backend Laravel.  
+
 ---
 
 > 📌 Dibuat untuk memenuhi rangkaian tugas ReactJS Lanjutan SIB NF Academy.

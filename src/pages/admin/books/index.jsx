@@ -1,18 +1,18 @@
 import { useEffect, useState } from "react"
-import { getBooks } from "../../../_services/books";
+import { deleteBook, getBooks } from "../../../_services/books";
 import { getGenres } from "../../../_services/genres";
 import { Link } from "react-router-dom";
 import { getAuthors } from "../../../_services/authors";
 
 export default function AdminBooks() {
-  // Untuk simpan data
+  // State for storing data
   const [books, setBooks] = useState([]);
   const [genres, setGenres] = useState([]);
   const [authors, setAuthors] = useState([]);
   
   const [openDropdownId, setOpenDropdownId] = useState(null);
   
-  // Untuk mengambil data
+  // Fetch all data
   useEffect(() => {
     const fetchData = async () => {
       const [booksData, genresData, authorsData] = await Promise.all([
@@ -29,18 +29,31 @@ export default function AdminBooks() {
     fetchData()
   }, [])
 
+  // Helper to get genre name by ID
   const getGenreName = (id) => {
     const genre = genres.find((genre) => genre.id === id);
     return genre ? genre.name : 'Unknown Genre'
   }
 
+  // Helper to get author name by ID
   const getAuthorName = (id) => {
     const author = authors.find((author) => author.id === id);
     return author ? author.name : 'Unknown Author'
   }
 
+  // Toggle dropdown menu for specific book
   const toggleDropdown = (id) => {
     setOpenDropdownId(openDropdownId === id ? null : id)
+  }
+
+  // Delete a book with confirmation
+  const handleDelete = async (id) => {
+    const confirmDelete = window.confirm('Are you sure you want to delete this book?');
+
+    if (confirmDelete) {
+      await deleteBook(id);
+      setBooks(books.filter((book) => book.id !== id))
+    }
   }
 
   return (
@@ -182,7 +195,7 @@ export default function AdminBooks() {
                         </ul>
                         <div className="py-1">
                           <button
-                            onClick={''}
+                            onClick={() => handleDelete(book.id)}
                             className="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
                           >
                             Delete
