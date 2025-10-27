@@ -17,6 +17,10 @@ Project ini mengimplementasikan integrasi antara ReactJS dan API Laravel untuk m
 - Menambahkan fitur **Update** dan **Delete Data** pada halaman **Admin** untuk tabel **Genre** dan **Author**.  
 - Setiap data dapat **diedit langsung melalui form** dan **dihapus secara dinamis** menggunakan API dari backend Laravel.  
 
+## 🧩 Tugas 3 — Fitur Registrasi Pengguna
+- Membuat fitur **Registrasi Pengguna** sebagai bagian dari pengembangan aplikasi berbasis ReactJS.  
+= Antarmuka dirancang **responsif, menarik, dan mudah digunakan** oleh pengguna.
+
 ---
 
 > 📌 Dibuat untuk memenuhi rangkaian tugas ReactJS Lanjutan SIB NF Academy.

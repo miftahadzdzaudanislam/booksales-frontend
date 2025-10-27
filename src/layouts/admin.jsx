@@ -1,6 +1,35 @@
-import { Link, Outlet } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, Outlet, useNavigate } from "react-router-dom";
+import { logout, useDecodeToken } from "../_services/auth";
 
 export default function AdminLayout() {
+  const navigate = useNavigate();
+
+  // Get Token and user info
+  const token = localStorage.getItem('accessToken');
+  const userInfo = JSON.parse(localStorage.getItem('userInfo'))
+  const decodeData = useDecodeToken(token);
+
+  useEffect(() => {
+    if (!token || !decodeData && !decodeData.success) {
+      navigate('/login')
+    }
+
+    const role = userInfo.role
+    if (role !== 'admin' || !role) {
+      navigate('/')
+    }
+  }, [token, decodeData, navigate])
+
+  const handleLogout = async () => {
+    if (token) {
+      await logout({ token });
+      localStorage.removeItem('userInfo');
+    }
+    
+    navigate('/login')
+  }
+
   return (
     <>
       <div className="antialiased bg-gray-50 dark:bg-gray-900">
@@ -55,7 +84,7 @@ export default function AdminLayout() {
                 </span>
               </Link>
             </div>
-            <div className="flex items-center lg:order-2">
+            <div className="flex items-center lg:order-2 relative">
               <button
                 type="button"
                 data-drawer-toggle="drawer-navigation"
@@ -85,6 +114,12 @@ export default function AdminLayout() {
                 aria-expanded="false"
                 data-dropdown-toggle="dropdown"
               >
+                <Link
+                  to={''}
+                  className="bg-gray-700 hover:bg-gray-200 focus:ring-4 focus:ring-indigo-300 font-medium rounded-lg text-sm px-4 lg:px-5 py-2 lg:py-2.5 mr-2 dark:text-white dark:hover:text-gray-800 focus:outline-none dark:focus:ring-indigo-800"
+                >
+                  {userInfo.name}
+                </Link>
                 <span className="sr-only">Open user menu</span>
                 <img
                   className="w-8 h-8 rounded-full"
@@ -94,7 +129,7 @@ export default function AdminLayout() {
               </button>
               {/* <!-- Dropdown menu --> */}
               <div
-                className="hidden z-50 my-4 w-56 text-base list-none bg-white rounded divide-y divide-gray-100 shadow dark:bg-gray-700 dark:divide-gray-600 rounded-xl"
+                className="absolute right-4 top-full mt-2 z-50 w-56 text-base list-none bg-white rounded divide-y divide-gray-100 shadow dark:bg-gray-700 dark:divide-gray-600 rounded-xl hidden"
                 id="dropdown"
               >
                 <div className="py-3 px-4">
@@ -282,6 +317,14 @@ export default function AdminLayout() {
                   </svg>
                   <span className="ml-3">Help</span>
                 </Link>
+              </li>
+              <li>
+                <button
+                  onClick={handleLogout}
+                  className="flex w-full items-center p-2 text-base font-medium text-gray-900 rounded-lg transition duration-75 bg-red-200 hover:bg-red-100 dark:hover:bg-red-400 dark:text-gray-800 group"
+                >
+                  <span className="ml-3">Logout</span>
+                </button>
               </li>
             </ul>
           </div>
