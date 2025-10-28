@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { logout } from "../_services/auth";
 
 export default function Navbar() {
@@ -9,24 +9,36 @@ export default function Navbar() {
   const navigate = useNavigate();
 
   const handleLogout = async () => {
-      if (token) {
-        await logout({ token });
-        localStorage.removeItem('userInfo');
-      }
-
-      navigate('/login')
+    if (token) {
+      await logout({ token });
+      localStorage.removeItem('userInfo');
     }
+
+    navigate('/')
+  }
+
+  const baseNav = "block py-2 pr-4 pl-3 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-indigo-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700";
+
+  const navClass = ({ isActive }) =>
+    `${baseNav} ${isActive ? "text-indigo-700 font-semibold dark:text-white" : ""}`;
+
   return (
     <>
       <header>
         <nav className="bg-white border-gray-200 px-4 lg:px-6 py-2.5 dark:bg-gray-800">
           <div className="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl">
             <Link to={'#'} className="flex items-center">
-              <img
-                src="https://flowbite.com/docs/images/logo.svg"
-                className="mr-3 h-6 sm:h-9"
-                alt="BookSales Logo"
-              />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 640 640"
+                aria-hidden="true"
+                focusable="false"
+                role="img"
+                className="w-8 h-8 mr-2 text-indigo-700"
+                fill="currentColor"
+              >
+                <path d="M480 576L192 576C139 576 96 533 96 480L96 160C96 107 139 64 192 64L496 64C522.5 64 544 85.5 544 112L544 400C544 420.9 530.6 438.7 512 445.3L512 512C529.7 512 544 526.3 544 544C544 561.7 529.7 576 512 576L480 576zM192 448C174.3 448 160 462.3 160 480C160 497.7 174.3 512 192 512L448 512L448 448L192 448zM224 216C224 229.3 234.7 240 248 240L424 240C437.3 240 448 229.3 448 216C448 202.7 437.3 192 424 192L248 192C234.7 192 224 202.7 224 216zM248 288C234.7 288 224 298.7 224 312C224 325.3 234.7 336 248 336L424 336C437.3 336 448 325.3 448 312C448 298.7 437.3 288 424 288L248 288z" />
+              </svg>
               <span className="self-center text-xl font-semibold whitespace-nowrap dark:text-white">
                 BookSales
               </span>
@@ -35,7 +47,7 @@ export default function Navbar() {
               {token && userInfo ? (
                 <>
                   <Link
-                    to={'/'}
+                    to={'profile'}
                     className="text-gray-800 dark:text-white hover:bg-gray-50 focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-4 lg:px-5 py-2 lg:py-2.5 mr-2 dark:hover:bg-gray-700 focus:outline-none dark:focus:ring-gray-800"
                   >
                     {userInfo.name}
@@ -103,21 +115,20 @@ export default function Navbar() {
             >
               <ul className="flex flex-col mt-4 font-medium lg:flex-row lg:space-x-8 lg:mt-0">
                 <li>
-                  <Link
+                  <NavLink
                     to={'/'}
-                    className="block py-2 pr-4 pl-3 text-white rounded bg-indigo-700 lg:bg-transparent lg:text-indigo-700 lg:p-0 dark:text-white"
-                    aria-current="page"
+                    className={navClass}
                   >
                     Home
-                  </Link>
+                  </NavLink>
                 </li>
                 <li>
-                  <Link
+                  <NavLink
                     to={'books'}
-                    className="block py-2 pr-4 pl-3 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-indigo-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700"
+                    className={navClass}
                   >
                     Buku Terlaris
-                  </Link>
+                  </NavLink>
                 </li>
                 <li>
                   <Link
@@ -135,6 +146,16 @@ export default function Navbar() {
                     Layanan
                   </Link>
                 </li>
+                {token && userInfo && (
+                  <li>
+                    <NavLink
+                      to={'transactions'}
+                      className={navClass}
+                    >
+                      History
+                    </NavLink>
+                  </li>
+                )}
               </ul>
             </div>
           </div>

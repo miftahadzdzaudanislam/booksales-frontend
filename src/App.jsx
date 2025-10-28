@@ -16,6 +16,10 @@ import BookEdit from "./pages/admin/books/edit"
 import ShowBook from "./pages/public/books/show"
 import GenreEdit from "./pages/admin/genre/edit"
 import AuthorEdit from "./pages/admin/author/edit"
+import UserTransactions from "./pages/public/transactions"
+import MyProfile from "./pages/public/profile"
+import AdminUsers from "./pages/admin/users"
+import AdminTransactions from "./pages/admin/transactions"
 
 function App() {
   return (
@@ -30,6 +34,10 @@ function App() {
               <Route index element={<Books />} />
               <Route path="show/:id" element={<ShowBook />} />
             </Route>
+
+            <Route path="transactions" element={<UserTransactions />} />
+
+            <Route path="profile" element={<MyProfile />} />
           </Route>
 
           {/* Auth */}
@@ -39,6 +47,10 @@ function App() {
           {/* Admin */}
           <Route path="admin" element={<AdminLayout />} >
             <Route index element={<Dashboard />} />
+
+            <Route path="users">
+              <Route index element={<AdminUsers />} />
+            </Route>
             
             <Route path="books">
               <Route index element={<AdminBooks />} />
@@ -56,6 +68,10 @@ function App() {
               <Route index element={<AdminAuthors />} />
               <Route path="create" element={<AuthorCreate />} />
               <Route path="edit/:id" element={<AuthorEdit />} />
+            </Route>
+
+            <Route path="transactions">
+              <Route index element={<AdminTransactions />} />
             </Route>
           </Route>
 

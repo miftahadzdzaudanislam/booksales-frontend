@@ -19,7 +19,11 @@ Project ini mengimplementasikan integrasi antara ReactJS dan API Laravel untuk m
 
 ## 🧩 Tugas 3 — Fitur Registrasi Pengguna
 - Membuat fitur **Registrasi Pengguna** sebagai bagian dari pengembangan aplikasi berbasis ReactJS.  
-= Antarmuka dirancang **responsif, menarik, dan mudah digunakan** oleh pengguna.
+- Antarmuka dirancang **responsif, menarik, dan mudah digunakan** oleh pengguna.
+
+## 🧩 Tugas 4 — Routing & Otorisasi (Protected Route & Role-Based Access)
+- Menambahkan pengaturan **routing dan service otorisasi** untuk membatasi akses antara pengguna biasa (**User**) dan **Administrator (Admin)**.  
+- Implementasi dilakukan menggunakan **React Router**, **Context API**, serta penyimpanan peran pada **localStorage** atau **sessionStorage**.
 
 ---
 

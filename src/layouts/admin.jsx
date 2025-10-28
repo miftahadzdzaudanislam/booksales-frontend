@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link, Outlet, useNavigate } from "react-router-dom";
+import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { logout, useDecodeToken } from "../_services/auth";
 
 export default function AdminLayout() {
@@ -15,7 +15,7 @@ export default function AdminLayout() {
       navigate('/login')
     }
 
-    const role = userInfo.role
+    const role = userInfo?.role
     if (role !== 'admin' || !role) {
       navigate('/')
     }
@@ -27,8 +27,11 @@ export default function AdminLayout() {
       localStorage.removeItem('userInfo');
     }
     
-    navigate('/login')
+    navigate('/')
   }
+
+  const baseNav = "flex items-center p-2 text-base font-medium text-gray-900 rounded-lg transition duration-75 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white group";
+  const activeNav = "bg-gray-100 text-gray-900 dark:bg-gray-700 dark:text-white";
 
   return (
     <>
@@ -74,11 +77,17 @@ export default function AdminLayout() {
                 to={"https://flowbite.com"}
                 className="flex items-center justify-between mr-4"
               >
-                <img
-                  src="https://flowbite.s3.amazonaws.com/logo.svg"
-                  className="mr-3 h-8"
-                  alt="BookSales Logo"
-                />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 640 640"
+                  aria-hidden="true"
+                  focusable="false"
+                  role="img"
+                  className="w-8 h-8 mr-2 text-indigo-700"
+                  fill="currentColor"
+                >
+                  <path d="M480 576L192 576C139 576 96 533 96 480L96 160C96 107 139 64 192 64L496 64C522.5 64 544 85.5 544 112L544 400C544 420.9 530.6 438.7 512 445.3L512 512C529.7 512 544 526.3 544 544C544 561.7 529.7 576 512 576L480 576zM192 448C174.3 448 160 462.3 160 480C160 497.7 174.3 512 192 512L448 512L448 448L192 448zM224 216C224 229.3 234.7 240 248 240L424 240C437.3 240 448 229.3 448 216C448 202.7 437.3 192 424 192L248 192C234.7 192 224 202.7 224 216zM248 288C234.7 288 224 298.7 224 312C224 325.3 234.7 336 248 336L424 336C437.3 336 448 325.3 448 312C448 298.7 437.3 288 424 288L248 288z" />
+                </svg>
                 <span className="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">
                   BookSales
                 </span>
@@ -107,26 +116,21 @@ export default function AdminLayout() {
                 </svg>
               </button>
 
-              <button
-                type="button"
-                className="flex mx-3 text-sm bg-gray-800 rounded-full md:mr-0 focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600"
+              <Link
+                to="/profile"
                 id="user-menu-button"
-                aria-expanded="false"
-                data-dropdown-toggle="dropdown"
+                className="flex items-center mx-3 text-sm bg-gray-800 rounded-full md:mr-0"
               >
-                <Link
-                  to={''}
-                  className="bg-gray-700 hover:bg-gray-200 focus:ring-4 focus:ring-indigo-300 font-medium rounded-lg text-sm px-4 lg:px-5 py-2 lg:py-2.5 mr-2 dark:text-white dark:hover:text-gray-800 focus:outline-none dark:focus:ring-indigo-800"
-                >
-                  {userInfo.name}
-                </Link>
-                <span className="sr-only">Open user menu</span>
+                <span className="bg-gray-700 hover:bg-gray-200 font-medium rounded-lg text-sm px-4 lg:px-5 py-2 lg:py-2.5 mr-2 dark:text-white dark:hover:text-gray-800">
+                  {userInfo?.name}
+                </span>
                 <img
                   className="w-8 h-8 rounded-full"
                   src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/michael-gough.png"
                   alt="user photo"
                 />
-              </button>
+              </Link>
+
               {/* <!-- Dropdown menu --> */}
               <div
                 className="absolute right-4 top-full mt-2 z-50 w-56 text-base list-none bg-white rounded divide-y divide-gray-100 shadow dark:bg-gray-700 dark:divide-gray-600 rounded-xl hidden"
@@ -168,9 +172,9 @@ export default function AdminLayout() {
           <div className="overflow-y-auto py-5 px-3 h-full bg-white dark:bg-gray-800">
             <ul className="space-y-2">
               <li>
-                <Link
-                  to='/admin'
-                  className="flex items-center p-2 text-base font-medium text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"
+                <NavLink
+                  to='/admin' end
+                  className={({isActive}) => `${baseNav} ${isActive ? activeNav : ''}`}
                 >
                   <svg
                     aria-hidden="true"
@@ -183,12 +187,12 @@ export default function AdminLayout() {
                     <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"></path>
                   </svg>
                   <span className="ml-3">Overview</span>
-                </Link>
+                </NavLink>
               </li>
               <li>
-                <Link
+                <NavLink
                   to="/admin/users"
-                  className="flex items-center p-2 text-base font-medium text-gray-900 rounded-lg transition duration-75 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white group"
+                  className={({isActive}) => `${baseNav} ${isActive ? activeNav : ''}`}
                 >
                   <svg
                     aria-hidden="true"
@@ -205,12 +209,12 @@ export default function AdminLayout() {
                     ></path>
                   </svg>
                   <span className="ml-3">Users</span>
-                </Link>
+                </NavLink>
               </li>
               <li>
-                <Link
+                <NavLink
                   to="/admin/authors"
-                  className="flex items-center p-2 text-base font-medium text-gray-900 rounded-lg transition duration-75 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white group"
+                  className={({isActive}) => `${baseNav} ${isActive ? activeNav : ''}`}
                 >
                   <svg
                     aria-hidden="true"
@@ -227,12 +231,12 @@ export default function AdminLayout() {
                     ></path>
                   </svg>
                   <span className="ml-3">Authors</span>
-                </Link>
+                </NavLink>
               </li>
               <li>
-                <Link
+                <NavLink
                   to="/admin/genres"
-                  className="flex items-center p-2 text-base font-medium text-gray-900 rounded-lg transition duration-75 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white group"
+                  className={({isActive}) => `${baseNav} ${isActive ? activeNav : ''}`}
                 >
                   <svg
                     aria-hidden="true"
@@ -249,15 +253,15 @@ export default function AdminLayout() {
                     ></path>
                   </svg>
                   <span className="ml-3">Genres</span>
-                </Link>
+                </NavLink>
               </li>
             </ul>
 
             <ul className="pt-5 mt-5 space-y-2 borderT border-gray-200 dark:border-gray-700">
               <li>
-                <Link
+                <NavLink
                   to="/admin/books"
-                  className="flex items-center p-2 text-base font-medium text-gray-900 rounded-lg transition duration-75 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white group"
+                  className={({isActive}) => `${baseNav} ${isActive ? activeNav : ''}`}
                 >
                   <svg
                     aria-hidden="true"
@@ -274,12 +278,12 @@ export default function AdminLayout() {
                     ></path>
                   </svg>
                   <span className="ml-3">Books</span>
-                </Link>
+                </NavLink>
               </li>
               <li>
-                <Link
+                <NavLink
                   to="/admin/transactions"
-                  className="flex items-center p-2 text-base font-medium text-gray-900 rounded-lg transition duration-75 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white group"
+                  className={({isActive}) => `${baseNav} ${isActive ? activeNav : ''}`}
                 >
                   <svg
                     aria-hidden="true"
@@ -295,7 +299,7 @@ export default function AdminLayout() {
                     ></path>
                   </svg>
                   <span className="ml-3">Transaction</span>
-                </Link>
+                </NavLink>
               </li>
               <li>
                 <Link
@@ -321,7 +325,7 @@ export default function AdminLayout() {
               <li>
                 <button
                   onClick={handleLogout}
-                  className="flex w-full items-center p-2 text-base font-medium text-gray-900 rounded-lg transition duration-75 bg-red-200 hover:bg-red-100 dark:hover:bg-red-400 dark:text-gray-800 group"
+                  className="flex w-full items-center p-2 text-base font-medium text-gray-900 rounded-lg transition duration-75 bg-red-200 hover:bg-red-100 dark:bg-red-500 dark:hover:bg-red-400 dark:text-white group"
                 >
                   <span className="ml-3">Logout</span>
                 </button>

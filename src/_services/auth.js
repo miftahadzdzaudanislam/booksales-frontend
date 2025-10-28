@@ -28,7 +28,7 @@ export const logout = async ({ token }) => {
     try {
         const { data } = await API.post('/logout', { token }, {
             headers: {
-                Authorization: `Barier ${localStorage.getItem('accessToken')}`
+                Authorization: `Bearer ${localStorage.getItem('accessToken')}`
             }
         })
         localStorage.removeItem('accessToken');
